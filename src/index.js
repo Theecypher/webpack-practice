@@ -1,13 +1,18 @@
-// index.js
+import loadHome from "./Home";
 import "./style.css";
-import { greeting } from "./greeting.js";
-import odinImage from "./assets/aboutUsParallaxImg.png";
 
-const Img = document.createElement("img");
+const content = document.querySelector("#content");
 
-Img.src = odinImage;
+function loadPage(pageFunction) {
+  content.innerHTML = "";
+  content.appendChild(pageFunction());
+}
 
-document.body.appendChild(Img);
+const homeBtn = document.querySelector('[data-tab="home"]');
 
-console.log(greeting);
+homeBtn.addEventListener("click", () => {
+  loadPage(loadHome);
+});
 
+// load home on first visit
+loadPage(loadHome);

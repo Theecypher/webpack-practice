@@ -96,7 +96,7 @@ nav .nav-btn {
 }
 
 .aboutpage {
-  display: none;
+  display: flex;
   flex-direction: column;
   color: white;
   justify-content: center;
